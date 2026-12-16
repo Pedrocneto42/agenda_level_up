@@ -27,6 +27,7 @@ let atividades = [
 ];
 
 let proximoId = 4;
+let idParaExcluir = null;
 
 // ===== Elementos da página =====
 const listaMissoes = document.querySelector("#listaMissoes");
@@ -46,6 +47,8 @@ const erroAtividade = document.querySelector("#erroAtividade");
 const erroData = document.querySelector("#erroData");
 const erroPrioridade = document.querySelector("#erroPrioridade");
 const alertaCadastro = document.querySelector("#alertaCadastro");
+const botaoConfirmarExclusao = document.querySelector("#botaoConfirmarExclusao");
+const modalExcluir = new bootstrap.Modal(document.querySelector("#modalExcluir"));
 
 // ===== Funções =====
 
@@ -88,6 +91,28 @@ function criarCard(atividade) {
   corpo.appendChild(descricao);
   corpo.appendChild(data);
   corpo.appendChild(prioridade);
+    const botaoConcluir = document.createElement("button");
+  botaoConcluir.type = "button";
+  botaoConcluir.className = "btn btn-success btn-sm me-2";
+  botaoConcluir.textContent = "Concluir";
+  if (atividade.concluida) {
+    botaoConcluir.textContent = "Concluída";
+    botaoConcluir.disabled = true;
+  }
+  botaoConcluir.addEventListener("click", function () {
+    concluirAtividade(atividade.id);
+  });
+
+  const botaoExcluir = document.createElement("button");
+  botaoExcluir.type = "button";
+  botaoExcluir.className = "btn btn-danger btn-sm";
+  botaoExcluir.textContent = "Excluir";
+  botaoExcluir.addEventListener("click", function () {
+    abrirModalExcluir(atividade.id);
+  });
+
+  corpo.appendChild(botaoConcluir);
+  corpo.appendChild(botaoExcluir);
   card.appendChild(corpo);
   coluna.appendChild(card);
 
@@ -190,6 +215,35 @@ function mostrarAlerta(mensagem) {
   alertaCadastro.classList.remove("d-none");
 }
 
+
+// Marca a atividade como concluída
+function concluirAtividade(id) {
+  for (let i = 0; i < atividades.length; i++) {
+    if (atividades[i].id === id) {
+      atividades[i].concluida = true;
+    }
+  }
+  atualizarTela();
+}
+
+// Guarda o id e abre o modal
+function abrirModalExcluir(id) {
+  idParaExcluir = id;
+  modalExcluir.show();
+}
+
+// Remove a atividade escolhida do array
+function confirmarExclusao() {
+  for (let i = 0; i < atividades.length; i++) {
+    if (atividades[i].id === idParaExcluir) {
+      atividades.splice(i, 1);
+      break;
+    }
+  }
+  idParaExcluir = null;
+  modalExcluir.hide();
+  atualizarTela();
+}
 // ===== Eventos =====
 formAtividade.addEventListener("submit", function (evento) {
   evento.preventDefault();
@@ -202,5 +256,7 @@ formAtividade.addEventListener("submit", function (evento) {
     atualizarTela();
   }
 });
+
+botaoConfirmarExclusao.addEventListener("click", confirmarExclusao);
 // ===== Início =====
 atualizarTela();

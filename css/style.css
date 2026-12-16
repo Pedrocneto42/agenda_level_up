@@ -149,3 +149,10 @@ footer {
   color: var(--rosa);
   font-weight: bold;
 }
+
+.btn-success:disabled {
+  background-color: transparent;
+  border-color: var(--verde);
+  color: var(--verde);
+  opacity: 1;
+}
