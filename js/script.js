@@ -49,6 +49,9 @@ const erroPrioridade = document.querySelector("#erroPrioridade");
 const alertaCadastro = document.querySelector("#alertaCadastro");
 const botaoConfirmarExclusao = document.querySelector("#botaoConfirmarExclusao");
 const modalExcluir = new bootstrap.Modal(document.querySelector("#modalExcluir"));
+const campoBusca = document.querySelector("#busca");
+const filtroPrioridade = document.querySelector("#filtroPrioridade");
+const mensagemVazia = document.querySelector("#mensagemVazia");
 
 // ===== Funções =====
 
@@ -119,13 +122,41 @@ function criarCard(atividade) {
   return coluna;
 }
 
-// Limpa a lista e desenha os cards
-function mostrarAtividades() {
-  listaMissoes.textContent = "";
+// Devolve só as atividades que passam na busca e no filtro
+function filtrarAtividades() {
+  const texto = campoBusca.value.trim().toLowerCase();
+  const prioridade = filtroPrioridade.value;
+  const resultado = [];
 
   for (let i = 0; i < atividades.length; i++) {
-    const card = criarCard(atividades[i]);
+    const atividade = atividades[i];
+    const conteudo = (atividade.disciplina + " " + atividade.descricao).toLowerCase();
+
+    const passouNaBusca = conteudo.includes(texto);
+    const passouNoFiltro = prioridade === "" || atividade.prioridade === prioridade;
+
+    if (passouNaBusca && passouNoFiltro) {
+      resultado.push(atividade);
+    }
+  }
+
+  return resultado;
+}
+
+// Limpa a lista e desenha os cards filtrados
+function mostrarAtividades() {
+  const filtradas = filtrarAtividades();
+  listaMissoes.textContent = "";
+
+  for (let i = 0; i < filtradas.length; i++) {
+    const card = criarCard(filtradas[i]);
     listaMissoes.appendChild(card);
+  }
+
+  if (filtradas.length === 0) {
+    mensagemVazia.classList.remove("d-none");
+  } else {
+    mensagemVazia.classList.add("d-none");
   }
 }
 
@@ -257,6 +288,8 @@ formAtividade.addEventListener("submit", function (evento) {
   }
 });
 
+campoBusca.addEventListener("input", mostrarAtividades);
+filtroPrioridade.addEventListener("change", mostrarAtividades);
 botaoConfirmarExclusao.addEventListener("click", confirmarExclusao);
 // ===== Início =====
 atualizarTela();
