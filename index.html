@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -86,12 +86,48 @@
                 </form>
             </section>
 
-            <!-- A lista de missões-->
+            <section id="missoes" class="col-12 col-lg-8">
+                <h2>Missões</h2>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-8">
+                        <label for="busca" class="form-label">Buscar</label>
+                        <input type="text" id="busca" class="form-control" placeholder="Disciplina ou atividade">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="filtroPrioridade" class="form-label">Filtrar por prioridade</label>
+                        <select id="filtroPrioridade" class="form-select">
+                            <option value="">Todas</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Média">Média</option>
+                            <option value="Baixa">Baixa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="mensagemVazia" class="d-none">Nenhuma atividade encontrada.</p>
+                <div id="listaMissoes" class="row g-3"></div>
+            </section>
 
         </div>
         <footer class="text-center py-3 mt-4">
             Desenvolvido por Pedro Neto | LEVEL UP — Study Quest
         </footer>
+        <div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="tituloModal" class="modal-title fs-5">Excluir missão?</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">Essa ação não pode ser desfeita.</div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" id="botaoConfirmarExclusao" class="btn btn-danger">Excluir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/script.js"></script>
 </body>

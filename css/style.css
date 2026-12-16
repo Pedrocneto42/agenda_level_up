@@ -1,0 +1,146 @@
+/* Cores do projeto */
+:root {
+  --fundo: #1B1033;
+  --painel: #2D1B54;
+  --borda: #7A5CB8;
+  --verde: #4ADE80;
+  --rosa: #F472B6;
+  --texto: #F3EEFC;
+  --texto-escuro: #10291A;
+}
+
+/* Página */
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+}
+
+h1, h2, .navbar-brand {
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.3rem; }
+
+/* Navbar e rodapé */
+.navbar {
+  background-color: var(--painel);
+  border-bottom: 3px solid var(--rosa);
+}
+
+.navbar-brand, .navbar-brand:hover {
+  color: var(--verde);
+}
+
+.navbar a:not(.navbar-brand) {
+  color: var(--texto);
+}
+
+footer {
+  background-color: var(--painel);
+}
+
+/* Painéis */
+#painel, #formAtividade {
+  background-color: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.coracao {
+  width: 35px;
+  fill: var(--rosa);
+  float: right;
+}
+
+.contador {
+  background-color: var(--fundo);
+  border-radius: 8px;
+  padding: 8px 4px;
+  font-size: 0.85rem;
+}
+
+.contador strong {
+  color: var(--verde);
+  font-size: 1.5rem;
+}
+
+/* Barra de progresso em blocos */
+.progress {
+  background-color: var(--fundo);
+  border-radius: 4px;
+}
+
+.progress-bar {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--verde) 0px,
+    var(--verde) 18px,
+    var(--fundo) 18px,
+    var(--fundo) 21px
+  );
+}
+
+/* Campos */
+.form-control, .form-select,
+.form-control:focus, .form-select:focus {
+  background-color: var(--fundo);
+  border-color: var(--borda);
+  color: var(--texto);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+}
+
+.erro {
+  color: var(--rosa);
+}
+
+/* Botões */
+.btn-success {
+  --bs-btn-bg: var(--verde);
+  --bs-btn-border-color: var(--verde);
+  --bs-btn-color: var(--texto-escuro);
+  --bs-btn-hover-color: var(--texto-escuro);
+  --bs-btn-hover-bg: #86EFAC;
+  --bs-btn-active-color: var(--texto-escuro);
+  font-weight: bold;
+}
+
+.btn-danger {
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--rosa);
+  --bs-btn-color: var(--rosa);
+  --bs-btn-hover-bg: var(--rosa);
+  --bs-btn-hover-color: var(--fundo);
+}
+
+/* Cards das missões */
+.missao {
+  background-color: var(--painel);
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.missao:hover {
+  border-color: var(--rosa);
+}
+
+.missao.concluida {
+  border-color: var(--verde);
+}
+
+.concluida .texto-missao {
+  text-decoration: line-through;
+}
+
+/* Modal */
+.modal-content {
+  background-color: var(--painel);
+  border-color: var(--rosa);
+}
