@@ -144,3 +144,8 @@ footer {
   background-color: var(--painel);
   border-color: var(--rosa);
 }
+
+.prioridade {
+  color: var(--rosa);
+  font-weight: bold;
+}
