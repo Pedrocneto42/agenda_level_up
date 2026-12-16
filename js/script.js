@@ -36,6 +36,17 @@ const contadorConcluidas = document.querySelector("#contadorConcluidas");
 const textoProgresso = document.querySelector("#textoProgresso");
 const barraProgresso = document.querySelector("#barraProgresso");
 
+const formAtividade = document.querySelector("#formAtividade");
+const campoDisciplina = document.querySelector("#disciplina");
+const campoAtividade = document.querySelector("#atividade");
+const campoData = document.querySelector("#dataEntrega");
+const campoPrioridade = document.querySelector("#prioridade");
+const erroDisciplina = document.querySelector("#erroDisciplina");
+const erroAtividade = document.querySelector("#erroAtividade");
+const erroData = document.querySelector("#erroData");
+const erroPrioridade = document.querySelector("#erroPrioridade");
+const alertaCadastro = document.querySelector("#alertaCadastro");
+
 // ===== Funções =====
 
 // Transforma "2026-12-17" em "17/12/2026"
@@ -122,5 +133,74 @@ function atualizarTela() {
   atualizarContadores();
 }
 
+// Apaga as mensagens de erro anteriores
+function limparErros() {
+  erroDisciplina.textContent = "";
+  erroAtividade.textContent = "";
+  erroData.textContent = "";
+  erroPrioridade.textContent = "";
+}
+
+// Confere os campos e devolve true ou false
+function validarFormulario() {
+  let valido = true;
+  limparErros();
+
+  if (campoDisciplina.value.trim().length < 3) {
+    erroDisciplina.textContent = "Digite pelo menos 3 caracteres.";
+    valido = false;
+  }
+
+  if (campoAtividade.value.trim().length < 3) {
+    erroAtividade.textContent = "Digite pelo menos 3 caracteres.";
+    valido = false;
+  }
+
+  if (campoData.value === "") {
+    erroData.textContent = "Escolha a data de entrega.";
+    valido = false;
+  }
+
+  if (campoPrioridade.value === "") {
+    erroPrioridade.textContent = "Escolha a prioridade.";
+    valido = false;
+  }
+
+  return valido;
+}
+
+// Cria o objeto e coloca no array
+function cadastrarAtividade() {
+  const novaAtividade = {
+    id: proximoId,
+    disciplina: campoDisciplina.value.trim(),
+    descricao: campoAtividade.value.trim(),
+    data: campoData.value,
+    prioridade: campoPrioridade.value,
+    concluida: false
+  };
+
+  atividades.push(novaAtividade);
+  proximoId++;
+}
+
+// Mostra o alert do Bootstrap
+function mostrarAlerta(mensagem) {
+  alertaCadastro.textContent = mensagem;
+  alertaCadastro.classList.remove("d-none");
+}
+
+// ===== Eventos =====
+formAtividade.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+  alertaCadastro.classList.add("d-none");
+
+  if (validarFormulario()) {
+    cadastrarAtividade();
+    formAtividade.reset();
+    mostrarAlerta("Missão cadastrada!");
+    atualizarTela();
+  }
+});
 // ===== Início =====
 atualizarTela();
